@@ -1,26 +1,22 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-class Solution
-{
+
+class Solution{
 public:
-  void setZeroes(vector<vector<int>> &matrix)
-  {
+  void setZeroes(vector<vector<int>> &matrix){
     int m = matrix.size();
     int n = matrix[0].size();
     vector<pair<int, int>> rc;
     for (int i = 0; i < m; i++)
     {
-      int j = 0;
-      do {
-        if (matrix[i][j] == 0)
-        {
-          rc.emplace_back(i,j);
+      for(int j = 0; j < n; j++){
+        if(matrix[i][j] == 0){
+          rc.push_back({i, j});
         }
-        j++;
       }
-      while (j < n);
     }
+    
     for (auto &p: rc){
       int row = p.first;
       int col = p.second;
@@ -35,6 +31,7 @@ public:
     }
   }
 };
+
 int main()
 {
   Solution obj;

@@ -1,23 +1,23 @@
 #include <iostream>
+#include <unordered_map>
 #include<vector>
 using namespace std;
 
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        vector<int> result;
-        for(int i = 0; i < nums.size();i++)
-        {
-            for(int j=1;j<nums.size();j++)
-            {
-                if(nums[i]+nums[j]==target && i != j)
-                {
-                    result.push_back(i);
-                    result.push_back(j);
-                    return result;
-                }
+        unordered_map<int, int> seen;
+        int n = nums.size();
+        if(n == 2) return {0, 1};
+
+        for(int i = 0; i < n; i++){
+            int complement = target = nums[i];
+            if(seen.find(complement) != seen.end()){
+                return {seen[complement], i};
             }
+
+            seen[nums[i]] = i;
         }
-        return result;
+        return {};
     }
 };
