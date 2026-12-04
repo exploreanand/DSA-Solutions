@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 using namespace std;
+
+// Optimal approach
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
@@ -12,6 +14,7 @@ public:
         return sum;
     }
 };
+
 int main()
 {
     Solution solution;
