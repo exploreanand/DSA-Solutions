@@ -1,31 +1,32 @@
 #include <iostream>
+#include <vector>
+#include <queue>
 using namespace std;
 
 class Solution {
 private:
-    void dfs(vector<vector<char>>& grid, vector<vector<int>> &isVal, pair<int, int> node, int n, int m){
+    void dfs(vector<vector<char>>& grid, vector<vector<bool>> &isVis, pair<int, int> node, int m, int n){
         
         queue<pair<int, int>> q;
         q.push(node);
-        isVal[node.first][node.second] = 1;
+        isVis[node.first][node.second] = true;
+
+        vector<int> row = {0, 1, 0, -1};
+        vector<int> col = {1, 0, -1, 0};
+
         while(!q.empty()){
             pair<int, int> temp = q.front();
             q.pop();
-            if(temp.second + 1 < m && grid[temp.first][temp.second + 1] == '1' && isVal[temp.first][temp.second + 1] == 0){
-                q.push({temp.first, temp.second + 1});
-                isVal[temp.first][temp.second + 1] = 1;
-            }
-            if(temp.first + 1 < n && grid[temp.first + 1][temp.second] == '1' && isVal[temp.first + 1][temp.second] == 0){
-                q.push({temp.first + 1, temp.second});
-                isVal[temp.first + 1][temp.second] = 1;
-            }
-            if(temp.second - 1 >= 0 && grid[temp.first][temp.second - 1] == '1' && isVal[temp.first][temp.second - 1] == 0){
-                q.push({temp.first, temp.second - 1});
-                isVal[temp.first][temp.second - 1] = 1;
-            }
-            if(temp.first - 1 >= 0 && grid[temp.first - 1][temp.second] == '1' && isVal[temp.first - 1][temp.second] == 0){
-                q.push({temp.first - 1, temp.second});
-                isVal[temp.first - 1][temp.second] = 1;
+            int r = temp.first;
+            int c = temp.second;
+
+            for(int i = 0; i < 4; i++){
+                int nr = row[i] + r;
+                int nc = col[i] + c;
+                if(nr < m && nc < n && nr >= 0 && nc >= 0 && grid[nr][nc] == '1' && isVis[nr][nc] == false){
+                    isVis[nr][nc] = true;
+                    q.push({nr, nc});
+                }
             }
         }
     }
@@ -33,17 +34,17 @@ private:
 public:
     int numIslands(vector<vector<char>>& grid) {
         if (grid.empty() || grid[0].empty()) return 0;
-        int n = grid.size();
-        int m = grid[0].size();
-        vector<vector<int>> isVal(n, vector<int>(m, 0));
+        int m = grid.size();
+        int n = grid[0].size();
+        vector<vector<bool>> isVis(m, vector<bool>(n, 0));
 
         int cnt = 0;
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < m; j++){
-                if(grid[i][j] == '1' && isVal[i][j] != 1){
+        for(int i = 0; i < m; i++){
+            for(int j = 0; j < n; j++){
+                if(grid[i][j] == '1' && isVis[i][j] != 1){
                     pair<int, int> p = {i, j};
                     cnt++;
-                    dfs(grid, isVal, p, n, m);
+                    dfs(grid, isVis, p, m, n);
                 }
             }
         }
